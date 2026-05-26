@@ -24,38 +24,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.core.model.NoticeItem
 import com.example.design.theme.LocalColorTheme
 import com.example.design.theme.ThemeProvider
 import com.example.design.tob.bar.TopBar
 import com.example.home.R
 import com.example.home.component.NoticeCardItem
-
-private data class NoticeDummyData(
-    val title: String,
-    val date: String
-)
-
-private fun getNoticeDummyData(): List<NoticeDummyData> {
-    return listOf(
-        NoticeDummyData(
-            title = "야간 소음 자제 안내",
-            date = "2026.05.24"
-        ),
-        NoticeDummyData(
-            title = "층간소음 관련 안내 및 협조 요청",
-            date = "2026.05.21"
-        ),
-        NoticeDummyData(
-            title = "공동주택 생활 에티켓 안내",
-            date = "2026.05.18"
-        )
-    )
-}
+import com.example.home.mock.NoticeDummyData
 
 @Composable
-fun HomeScreen() {
-    val noticeItems = getNoticeDummyData()
-
+fun HomeScreen(
+    noticeItems: List<NoticeItem>,
+    onNoticeMoreClick: () -> Unit,
+    onNoticeClick: (Int) -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -245,9 +227,7 @@ fun HomeScreen() {
                         NoticeCardItem(
                             title = notice.title,
                             date = notice.date,
-                            onClick = {
-                                // TODO: 공지사항 상세 화면 이동
-                            }
+                            onClick = { onNoticeClick(notice.id) }
                         )
                     }
                 }
@@ -260,6 +240,10 @@ fun HomeScreen() {
 @Composable
 fun PreviewHomeScreen() {
     ThemeProvider {
-        HomeScreen()
+        HomeScreen(
+            noticeItems = NoticeDummyData.noticeItems,
+            onNoticeMoreClick = {},
+            onNoticeClick = {}
+        )
     }
 }

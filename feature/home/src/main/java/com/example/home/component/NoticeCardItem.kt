@@ -37,8 +37,8 @@ fun NoticeCardItem(
             .clip(RoundedCornerShape(24.dp))
             .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
             .background(LocalColorTheme.current.white)
-            .padding(horizontal = 25.dp, vertical = 20.dp)
             .clickable { onClick() }
+            .padding(horizontal = 25.dp, vertical = 20.dp)
     ) {
         Row(
             modifier = Modifier

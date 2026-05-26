@@ -21,55 +21,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.core.model.NoticeItem
 import com.example.design.theme.LocalColorTheme
 import com.example.design.theme.ThemeProvider
 import com.example.home.R
 import com.example.home.component.NoticeCardItem
-
-private fun getNoticeDummyData(): List<NoticeItem> {
-    return listOf(
-        NoticeItem(
-            id = 1,
-            title = "야간 소음 자제 안내",
-            date = "2026.05.24"
-        ),
-        NoticeItem(
-            id = 2,
-            title = "층간소음 측정 서비스 점검 안내",
-            date = "2026.05.21"
-        ),
-        NoticeItem(
-            id = 3,
-            title = "공동주택 생활 에티켓 안내",
-            date = "2026.05.18"
-        ),
-        NoticeItem(
-            id = 4,
-            title = "관리사무소 운영 시간 변경 안내",
-            date = "2026.05.15"
-        ),
-        NoticeItem(
-            id = 5,
-            title = "정기 소방 점검 안내",
-            date = "2026.05.10"
-        ),
-        NoticeItem(
-            id = 6,
-            title = "승강기 정기 점검 안내",
-            date = "2026.05.06"
-        )
-    )
-}
+import com.example.home.mock.NoticeDummyData
 
 @Composable
 fun NoticeListScreen(
-    navController: NavController
+    noticeItems: List<NoticeItem>,
+    onBack: () -> Unit,
+    onNoticeClick: (Int) -> Unit
 ) {
-    val noticeItems = getNoticeDummyData()
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -87,7 +52,7 @@ fun NoticeListScreen(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .width(10.dp)
-                    .clickable { navController.popBackStack() }
+                    .clickable { onBack() }
             )
 
             Text(
@@ -111,9 +76,7 @@ fun NoticeListScreen(
                 NoticeCardItem(
                     title = notice.title,
                     date = notice.date,
-                    onClick = {
-                        // TODO: 공지사항 상세 화면 이동
-                    }
+                    onClick = { onNoticeClick(notice.id) }
                 )
             }
         }
@@ -123,11 +86,11 @@ fun NoticeListScreen(
 @Preview(showBackground = true)
 @Composable
 fun PreviewNoticeListScreen() {
-    val navController = rememberNavController()
-
     ThemeProvider {
         NoticeListScreen(
-            navController = navController
+            noticeItems = NoticeDummyData.noticeItems,
+            onBack = {},
+            onNoticeClick = {}
         )
     }
 }
