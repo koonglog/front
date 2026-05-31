@@ -3,6 +3,7 @@ package com.example.home.screen
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +37,8 @@ import com.example.home.mock.NoticeDummyData
 fun HomeScreen(
     noticeItems: List<NoticeItem>,
     onNoticeMoreClick: () -> Unit,
-    onNoticeClick: (Int) -> Unit
+    onNoticeClick: (Int) -> Unit,
+    onNoiseMeasurementClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -87,7 +89,8 @@ fun HomeScreen(
                     modifier = Modifier
                         .clip(RoundedCornerShape(7.dp))
                         .background(LocalColorTheme.current.maincolor[100])
-                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                        .padding(horizontal = 10.dp, vertical = 7.dp)
+                        .clickable { onNoiseMeasurementClick() },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
@@ -243,7 +246,8 @@ fun PreviewHomeScreen() {
         HomeScreen(
             noticeItems = NoticeDummyData.noticeItems,
             onNoticeMoreClick = {},
-            onNoticeClick = {}
+            onNoticeClick = {},
+            onNoiseMeasurementClick = {}
         )
     }
 }

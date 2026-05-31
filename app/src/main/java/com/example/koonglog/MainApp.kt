@@ -14,12 +14,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.example.mediation.MediationScreen
 import com.example.design.theme.ThemeProvider
+import com.example.home.HomeApp
+import com.example.home.HomeViewModel
 import com.example.log.LogScreen
-import com.example.home.screen.HomeScreen
 import com.example.koonglog.component.NavigationItem
 import com.example.login.LoginScreen
 import com.example.mypage.MyPageScreen
@@ -29,6 +31,8 @@ fun MainApp(
     viewModel: MainViewModel,
 ) {
     val navigator = rememberNavController()
+
+    val homeViewModel: HomeViewModel = hiltViewModel()
 //    val isLoggedIn by viewModel.isLoggedInState.collectAsState()
 
     var currentNavigationItem by remember { mutableStateOf<NavigationItem?>(null) }
@@ -94,8 +98,8 @@ fun MainApp(
                             currentNavigationItem = NavigationItem.HOME
                         }
                         FinishHandler()
-                        HomeScreen(
-//                            viewModel = hiltViewModel()
+                        HomeApp(
+                            viewModel = homeViewModel
                         )
                     }
                 }
