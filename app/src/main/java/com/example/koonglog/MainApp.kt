@@ -21,8 +21,10 @@ import com.example.mediation.MediationScreen
 import com.example.design.theme.ThemeProvider
 import com.example.home.HomeApp
 import com.example.home.HomeViewModel
-import com.example.log.LogScreen
+import com.example.log.screen.LogScreen
 import com.example.koonglog.component.NavigationItem
+import com.example.log.LogApp
+import com.example.log.LogViewModel
 import com.example.login.LoginScreen
 import com.example.mypage.MyPageScreen
 
@@ -33,6 +35,7 @@ fun MainApp(
     val navigator = rememberNavController()
 
     val homeViewModel: HomeViewModel = hiltViewModel()
+    val logViewModel: LogViewModel = hiltViewModel()
 //    val isLoggedIn by viewModel.isLoggedInState.collectAsState()
 
     var currentNavigationItem by remember { mutableStateOf<NavigationItem?>(null) }
@@ -111,8 +114,8 @@ fun MainApp(
                             currentNavigationItem = NavigationItem.LOG
                         }
                         FinishHandler()
-                        LogScreen(
-//                            viewModel = hiltViewModel()
+                        LogApp(
+                            viewModel = logViewModel
                         )
                     }
                 }
