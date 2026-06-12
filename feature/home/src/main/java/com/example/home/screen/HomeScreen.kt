@@ -130,8 +130,8 @@ fun HomeScreen(
                     Box(
                         modifier = Modifier
                             .size(20.dp)
-                            .background(Color(0xFFDCF9E6))
                             .clip(RoundedCornerShape(5.dp))
+                            .background(Color(0xFFDCF9E6))
                             .padding(4.dp)
                     ) {
                         Image(
@@ -203,7 +203,9 @@ fun HomeScreen(
                     )
 
                     Row(
-//                        modifier = Modifier.clickable(),
+                        modifier = Modifier.clickable {
+                            onNoticeMoreClick()
+                        },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(7.dp)
                     ) {
