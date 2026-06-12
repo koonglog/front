@@ -79,7 +79,7 @@ fun HomeApp (
 
         composable("noise_measurement") {
             LaunchedEffect(Unit) {
-                delay(3000)
+                delay(10000)
 
                 navController.navigate("noise_measurement_result") {
                     popUpTo("noise_measurement") {

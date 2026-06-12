@@ -102,7 +102,7 @@ fun NoiseMeasurementScreen(
         Spacer(modifier = Modifier.height(130.dp))
 
         Text(
-            text = "소음을 측정 중입니다",
+            text = "10초간 소음을 측정 중입니다",
             fontSize = 12.sp,
             fontWeight = FontWeight.Normal,
             color = LocalColorTheme.current.black,
