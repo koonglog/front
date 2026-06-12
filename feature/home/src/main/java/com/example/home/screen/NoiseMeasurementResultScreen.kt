@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,6 +44,7 @@ fun NoiseMeasurementResultScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(LocalColorTheme.current.white)
+            .verticalScroll(rememberScrollState())
     ) {
         Box(
             modifier = Modifier
@@ -192,7 +195,7 @@ fun NoiseMeasurementResultScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .border(1.dp, LocalColorTheme.current.gray[200])
+                            .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(10.dp))
                             .background(LocalColorTheme.current.white)
                             .padding(10.dp),
                         verticalArrangement = Arrangement.spacedBy(7.dp)
@@ -327,7 +330,7 @@ fun NoiseMeasurementResultScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .border(1.dp, LocalColorTheme.current.gray[200])
+                            .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(10.dp))
                             .background(LocalColorTheme.current.white)
                             .padding(10.dp),
                         verticalArrangement = Arrangement.spacedBy(7.dp)

@@ -65,7 +65,7 @@ fun LogScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, bottom = 180.dp)
+                .padding(start = 20.dp, end = 20.dp, bottom = 150.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -127,7 +127,7 @@ fun LogScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200])
+                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
                         .background(LocalColorTheme.current.white)
                         .padding(horizontal = 30.dp, vertical = 20.dp)
                 ) {
@@ -201,7 +201,7 @@ fun LogScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200])
+                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
                         .background(LocalColorTheme.current.white)
                         .padding(horizontal = 30.dp, vertical = 20.dp)
                 ) {
@@ -275,7 +275,7 @@ fun LogScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200])
+                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
                         .background(LocalColorTheme.current.white)
                         .padding(horizontal = 30.dp, vertical = 20.dp)
                 ) {
@@ -338,7 +338,7 @@ fun LogScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200])
+                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
                         .background(LocalColorTheme.current.white)
                         .padding(horizontal = 30.dp, vertical = 20.dp)
                 ) {
