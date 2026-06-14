@@ -95,7 +95,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.ic_log),
+                        painter = painterResource(R.drawable.ic_black_log),
                         contentDescription = null,
                         modifier = Modifier.height(13.dp)
                     )
@@ -151,7 +151,7 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "2026.04.06 중재건",
+                        text = "2026.04.28 중재건",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Normal,
                         color = LocalColorTheme.current.black
