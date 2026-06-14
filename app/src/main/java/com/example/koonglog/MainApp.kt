@@ -17,15 +17,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.example.mediation.MediationScreen
 import com.example.design.theme.ThemeProvider
 import com.example.home.HomeApp
 import com.example.home.HomeViewModel
-import com.example.log.screen.LogScreen
 import com.example.koonglog.component.NavigationItem
 import com.example.log.LogApp
 import com.example.log.LogViewModel
 import com.example.login.LoginScreen
+import com.example.mediation.MediationApp
+import com.example.mediation.MediationViewModel
 import com.example.mypage.MyPageScreen
 
 @Composable
@@ -36,6 +36,7 @@ fun MainApp(
 
     val homeViewModel: HomeViewModel = hiltViewModel()
     val logViewModel: LogViewModel = hiltViewModel()
+    val mediationViewModel: MediationViewModel = hiltViewModel()
 //    val isLoggedIn by viewModel.isLoggedInState.collectAsState()
 
     var currentNavigationItem by remember { mutableStateOf<NavigationItem?>(null) }
@@ -127,8 +128,8 @@ fun MainApp(
                             currentNavigationItem = NavigationItem.MEDIATION
                         }
                         FinishHandler()
-                        MediationScreen(
-//                            viewModel = hiltViewModel()
+                        MediationApp(
+                            viewModel = mediationViewModel
                         )
                     }
                 }
