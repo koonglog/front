@@ -89,6 +89,8 @@ fun ReceiveMediationScreen(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(70.dp))
     }
 }
 

@@ -94,6 +94,8 @@ fun LogListScreen(
                 }
             }
         }
+
+        Spacer(modifier = Modifier.height(70.dp))
     }
 }
 

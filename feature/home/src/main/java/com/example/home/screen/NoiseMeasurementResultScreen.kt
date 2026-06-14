@@ -436,6 +436,8 @@ fun NoiseMeasurementResultScreen(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(70.dp))
     }
 }
 
