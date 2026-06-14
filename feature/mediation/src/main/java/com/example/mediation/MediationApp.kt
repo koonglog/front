@@ -28,8 +28,8 @@ fun MediationApp(viewModel: MediationViewModel) {
     ) {
         composable("mediation") {
             MediationScreen(
-                pendingMediation = 1,
-                completedMediation = 2,
+                pendingMediation = 2,
+                completedMediation = 6,
                 onNewMediationClick = {
                     navController.navigate("mediation_new")
                 },

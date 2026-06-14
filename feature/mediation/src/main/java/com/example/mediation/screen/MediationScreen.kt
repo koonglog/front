@@ -32,6 +32,8 @@ import com.example.design.theme.LocalColorTheme
 import com.example.design.theme.ThemeProvider
 import com.example.design.tob.bar.TopBar
 import com.example.mediation.R
+import com.example.mediation.component.MediationCardItem
+import com.example.mediation.mock.MediationDummyData
 
 @Composable
 fun MediationScreen(
@@ -41,6 +43,14 @@ fun MediationScreen(
     onReceiveMoreClick: () -> Unit,
     onSendMoreClick: () -> Unit,
 ) {
+    val latestReceivedMediation = MediationDummyData.receivedMediationItems.maxByOrNull {
+        it.requestDate
+    }
+
+    val latestSentMediation = MediationDummyData.sentMediationItems.maxByOrNull {
+        it.requestDate
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -241,51 +251,14 @@ fun MediationScreen(
                     }
                 }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
-                        .background(LocalColorTheme.current.white)
-                        .clickable {  }
-                        .padding(20.dp)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(LocalColorTheme.current.maincolor[300])
-                            .padding(horizontal = 7.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_white_clock),
-                            contentDescription = null,
-                            modifier = Modifier.size(11.dp)
-                        )
-
-                        Text(
-                            text = "주의 필요",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = LocalColorTheme.current.white
-                        )
-                    }
-
-                    Text(
-                        text = "매일 밤 11시경 윗집에서 뛰는 소리",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = LocalColorTheme.current.black,
-                        modifier = Modifier.padding(top = 10.dp)
-                    )
-
-                    Text(
-                        text = "요청: 2026.04.28",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = LocalColorTheme.current.gray[800],
-                        modifier = Modifier.padding(top = 15.dp)
+                latestReceivedMediation?.let { item ->
+                    MediationCardItem(
+                        status = item.status,
+                        noiseType = item.noiseType,
+                        title = item.title,
+                        requestDate = item.requestDate,
+                        completedDate = item.completedDate,
+                        onItemClick = { }
                     )
                 }
             }
@@ -328,66 +301,15 @@ fun MediationScreen(
                     }
                 }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .border(1.dp, LocalColorTheme.current.gray[200], RoundedCornerShape(24.dp))
-                        .background(LocalColorTheme.current.white)
-                        .clickable {  }
-                        .padding(20.dp)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(Color(0xFFF1F6FE))
-                            .padding(horizontal = 7.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_blue_clock),
-                            contentDescription = null,
-                            modifier = Modifier.size(11.dp)
-                        )
-
-                        Text(
-                            text = "처리중",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = Color(0xFF5E73F4)
-                        )
-                    }
-
-                    Text(
-                        text = "매일 밤 11시경 윗집에서 뛰는 소리",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = LocalColorTheme.current.black,
-                        modifier = Modifier.padding(top = 10.dp)
+                latestSentMediation?.let { item ->
+                    MediationCardItem(
+                        status = item.status,
+                        noiseType = item.noiseType,
+                        title = item.title,
+                        requestDate = item.requestDate,
+                        completedDate = item.completedDate,
+                        onItemClick = { }
                     )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = "요청: 2026.04.28",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = LocalColorTheme.current.gray[800],
-                            modifier = Modifier.padding(top = 15.dp)
-                        )
-
-                        Text(
-                            text = "처리: -",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = LocalColorTheme.current.gray[800],
-                            modifier = Modifier.padding(top = 15.dp)
-                        )
-                    }
                 }
             }
         }
